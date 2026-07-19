@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+add-student
+{% endblock title %}
+
+
+
+{% block content %}
+
+<div class="container my-3">
+    <div class="row justify-content-center">
+        <div class="col-6">
+            <h3 class="bg-primary text-center text-white py-3">Add Student</h3>
+
+            <!-- =========== message start ============ -->
+            {% if messages %}
+            {% for m in messages %}
+            <p class="text-center {{m.tags}}" id="hideMsg">{{m}}</p>
+            {% endfor %}
+
+            {% endif %}
+            <!-- =========== message end ============ -->
+
+            <form method="POST" action="{% url 'add_student' %}" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label for="exampleInputFirstName" class="form-label">First Name </label>
+                    <input type="text" name="firstName" class="form-control" id="exampleInputFirstName"
+                        aria-describedby="emailHelp" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="exampleInputLastName" class="form-label">Last Name </label>
+                    <input type="text" name="lastName" class="form-control" id="exampleInputLastName"
+                        aria-describedby="emailHelp" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="exampleInputEmail1" class="form-label">Email address</label>
+                    <input type="email" name="email" class="form-control" id="exampleInputEmail1"
+                        aria-describedby="emailHelp" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="exampleInputPhoneNUmber" class="form-label">Phone Number</label>
+                    <input type="tel" name="phoneNumber" class="form-control" id="exampleInputPhoneNUmber"
+                        aria-describedby="emailHelp" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="exampleInputAge" class="form-label">Age</label>
+                    <input type="number" name="age" min="0" max="100" class="form-control" id="exampleInputAge"
+                        aria-describedby="emailHelp" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="exampleInputGender" class="form-label">Gender</label>
+                    <div class="d-flex gap-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" value="male" name="gender" id="radioDefault1"
+                                checked>
+                            <label class="form-check-label" for="radioDefault1">
+                                Male
+                            </label>
+                        </div>
+
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" value="female" name="gender"
+                                id="radioDefault2">
+                            <label class="form-check-label" for="radioDefault2">
+                                Female
+                            </label>
+                        </div>
+
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" value="others" name="gender"
+                                id="radioDefault2">
+                            <label class="form-check-label" for="radioDefault2">
+                                Others
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="exampleInputAge" class="form-label">Subjects</label>
+                    <select name="subject" class="form-select" aria-label="Default select example">
+                        <option selected disabled>Select Your Subject</option>
+                        <option value="java">Java</option>
+                        <option value="python">Python</option>
+                        <option value="mern">Mern</option>
+                        <option value="react js">React Js</option>
+                    </select>
+                </div>
+
+
+                <div class="mb-3">
+                    <label for="floatingTextarea2" class="form-label">Bio</label>
+                    <div class="form-floating">
+                        <textarea name="bio" class="form-control" placeholder="Leave a bio here" id="floatingTextarea2"
+                            style="height: 100px" required></textarea>
+                        <!-- <label for="floatingTextarea2">Bio</label> -->
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="exampleInputFile" class="form-label">Profile Picture</label>
+                    <input type="file" name="profilePic" class="form-control" id="exampleInputFile"
+                        aria-describedby="emailHelp">
+                </div>
+
+                
+                <button type="submit" class="btn btn-primary">Submit</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock content %}

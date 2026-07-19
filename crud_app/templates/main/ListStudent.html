@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+student-list
+{% endblock title %}
+
+
+{% block content %}
+<div class="container my-3">
+    <div class="row justify-content-center">
+        <div class="col-12">
+            <form method="GET" action="" class="d-flex mb-2" role="search">
+                <input class="form-control me-2" name="searched" type="search" placeholder="Search"
+                    aria-label="Search" />
+                <button class="btn btn-success text-white btn-outline-success" type="submit">Search</button>
+            </form>
+        </div>
+
+        <div class="col-12">
+            <h3 class="bg-primary text-center text-white py-3">List Student</h3>
+            <!-- =========== message start ============ -->
+            {% if messages %}
+            {% for m in messages %}
+            <p class="text-center {{m.tags}}" id="hideMsg">{{m}}</p>
+            {% endfor %}
+
+            {% endif %}
+            <!-- =========== message end ============ -->
+
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th scope="col">SN</th>
+                        <th scope="col">Id</th>
+                        <th scope="col">First Name</th>
+                        <th scope="col">Last Name</th>
+                        <th scope="col">Email</th>
+                        <th scope="col">Phone</th>
+                        <th scope="col">Age</th>
+                        <th scope="col">Gender</th>
+                        <th scope="col">Subject</th>
+                        <th scope="col">Profile Pic</th>
+                        <!-- <th scope="col">Bio</th> -->
+                        <th scope="col">Action</th>
+
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for s in sList %}
+                    <tr>
+                        <td scope="row">{{forloop.counter}}</td>
+                        <td scope="row">{{s.id}}</td>
+                        <td>{{s.first_name}}</td>
+                        <td>{{s.last_name}}</td>
+                        <td>{{s.email}}</td>
+                        <td>{{s.phone_number}}</td>
+                        <td>{{s.age}}</td>
+                        <td>{{s.gender|title}}</td>
+                        <td>{{s.subjects}}</td>
+                        <td>
+                            {% if s.profile_picture %}
+                            <img src="{{s.profile_picture.url}}" alt="error aayo"
+                                style="height: 40px; width: 40px; border-radius: 50%;">
+                            {% else %}
+                            <!-- <p>Hello</p> -->
+                            <!-- <p></p> -->
+                            <!-- <p><i class="fa-regular fa-user fa-2x"></i></p> -->
+
+                            {% if s.gender == "male" %}
+                            <img src="{% static 'images/maleProfile.png' %}" alt="error aayo"
+                                style="height: 40px; width: 40px; border-radius: 50%;">
+                            {% elif s.gender == "female" %}
+                            <img src="{% static 'images/femaleProfile.png' %}" alt="error aayo"
+                                style="height: 40px; width: 40px; border-radius: 50%;">
+                            {% else %}
+                            <img src="{% static 'images/defaultProfile.png' %}" alt="error aayo"
+                                style="height: 40px; width: 40px; border-radius: 50%;">
+                            {% endif %}
+
+
+
+                            {% endif %}
+
+
+
+                        </td>
+
+                        <!-- <td>{{s.bio}}</td> -->
+                        <td>
+                            <a href="{% url 'edit_student' s.id %}">
+                                <button class="btn btn-success"><i class="fa-solid fa-pen-to-square"></i> Edit</button>
+                            </a>
+
+                            <!-- <a href="{% url 'delete_student' s.id %}">
+                                <button class="btn btn-danger"><i class="fa-solid fa-trash-can"></i> Delete</button>
+                            </a> -->
+
+                            <button class="btn btn-danger" data-bs-toggle="modal"
+                                data-bs-target="#deleteModal-{{s.id}}"><i class="fa-solid fa-trash-can"></i>
+                                Delete</button>
+
+                        </td>
+
+                    </tr>
+
+                    <!-- ===================== modal start ========================== -->
+                    <div class="modal fade" id="deleteModal-{{s.id}}" tabindex="-1" aria-labelledby="exampleModalLabel"
+                        aria-hidden="true">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h1 class="modal-title fs-5" id="exampleModalLabel">Delete Confirmation</h1>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                        aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    Are you sure to delete?
+
+                                    <!-- {{s.first_name}} Are you sure to delete? -->
+                                    <!-- <p><span class="text-danger fw-bold">{{s.first_name}}</span> Are you sure to delete? -->
+                                    </p>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary"
+                                        data-bs-dismiss="modal">Cancel</button>
+
+                                    <a href="{% url 'delete_student' s.id %}">
+                                        <button type="button" class="btn btn-danger">Delete</button>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- ===================== modal end ============================ -->
+
+                    {% endfor %}
+
+
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+</div>
+{% endblock content %}

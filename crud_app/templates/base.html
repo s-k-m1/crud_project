@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}
+
+        {% endblock title %}</title>
+    <!-- bootstrap css cdn link -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    <!-- font awessome cdn  -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- ======== my css ======== -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+    <link rel="stylesheet" href="{% static 'css/auth1.css' %}">
+
+</head>
+
+<body>
+    <!-- =============== navbar start =============== -->
+    <nav class="navbar navbar-expand-lg bg-success navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="{% url 'index_page' %}">
+                <img src="{% static 'images/logo.png' %}" alt="error aayo hai"
+                    style="height: 40px; width: 40px; border-radius: 10%;">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.path == '/' %}
+                          activeHo
+                        {% endif %}" aria-current="page" href="{% url 'index_page' %}">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.path == '/addStudent/' %}
+                          activeHo
+                        {% endif %}" href="{% url 'add_student' %}">AddStudent</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.path == '/studentList/' %}
+                          activeHo
+                        {% endif %}" href="{% url 'student_list' %}">StudentList</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.path == '/learn-orm-query/' %}
+                          activeHo
+                        {% endif %}" href="{% url 'learn_orm_query' %}">LearnOrmQuery</a>
+                    </li>
+
+
+                </ul>
+
+
+                {% if request.user.is_authenticated %}
+                <!-- first name waala -->
+
+                <div class="dropdown mx-3">
+                    <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown"
+                        aria-expanded="false">
+                        <!-- {{request.user.first_name}} {{request.user.last_name}} -->
+                        {{request.user.first_name}}
+                    </button>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="{% url 'profile_page' %}">Profile</a></li>
+                        <li><a class="dropdown-item" href="{% url 'change_password_page' %}">Change Password</a></li>
+                        <li><a class="dropdown-item" href="{% url 'logout_page' %}">Logout</a></li>
+                    </ul>
+                </div>
+
+                {% else %}
+                <!-- login or register waala -->
+                <div class="dropdown">
+                    <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown"
+                        aria-expanded="false">
+                        Account
+                    </button>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="{% url 'login_page' %}">Login</a></li>
+                        <li><a class="dropdown-item" href="{% url 'register_page' %}">Register</a></li>
+                    </ul>
+                </div>
+
+
+                {% endif %}
+
+
+
+            </div>
+        </div>
+    </nav>
+    <!-- =============== navbar end =============== -->
+
+
+    {% block content %}
+
+    {% endblock content %}
+
+
+
+    <!-- ================== footer start ============= -->
+    <footer>
+        <p class="bg-warning text-center text-white py-3">Designed by Mr:Skm; @copyright 2026</p>
+    </footer>
+    <!-- ================== footer end ============= -->
+
+
+    <!-- bootstrap js cdn link -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+
+
+    <script src="{% static 'js/HideMessage.js' %}"></script>
+
+
+</body>
+
+</html>

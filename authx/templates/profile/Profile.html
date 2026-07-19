@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+profile
+{% endblock title %}
+
+
+
+{% block content %}
+<div class="container my-3">
+    <div class="row justify-content-center">
+        <div class="col-6">
+            <h3 class="bg-primary text-center text-white py-3">User Profile</h3>
+            <!-- <p>First Name: {{user.first_name}}</p> -->
+            <p>First Name: {{request.user.first_name}}</p>
+            <p>Last Name: {{request.user.last_name}}</p>
+            <p>Email: {{request.user.email}}</p>
+            <p>Username: {{request.user.username}}</p>
+
+            <button class="btn btn-success">Edit Profile</button>
+
+        </div>
+    </div>
+</div>
+
+{% endblock content %}
