@@ -142,3 +142,18 @@ EMAIL_USE_TLS = config('EMAIL_USE_TLS')
 EMAIL_PORT = 587
 EMAIL_HOST_USER = config('EMAIL_HOST_USER')   #company email [eg: facebook@gmail.com]
 EMAIL_HOST_PASSWORD = config('EMAIL_HOST_PASSWORD')     #password[note: do not write real password]
+
+# --- Production security hardening (added by security remediation) ---
+SECURE_CONTENT_TYPE_NOSNIFF = True
+X_FRAME_OPTIONS = 'DENY'
+SESSION_COOKIE_HTTPONLY = True
+SESSION_COOKIE_SAMESITE = 'Lax'
+CSRF_COOKIE_SAMESITE = 'Lax'
+if not DEBUG:
+    SECURE_SSL_REDIRECT = True
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    SECURE_HSTS_SECONDS = 31536000
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+    SECURE_HSTS_PRELOAD = True
+    SECURE_REFERRER_POLICY = 'same-origin'
