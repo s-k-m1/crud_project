@@ -17,3 +17,25 @@ staticfiles/
 # IDE files
 .vscode/
 .idea/
+
+# Environment variants and generated output
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+*.pyo
+*.log
+logs/
+*.sqlite
+*.sqlite3
+*.bak
+*.tmp
+*.swp
+*~
+.DS_Store
+Thumbs.db
+.venv/
+.pytest_cache/
+.mypy_cache/
+.cache/
+
