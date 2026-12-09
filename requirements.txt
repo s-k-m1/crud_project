@@ -1,5 +1,5 @@
 asgiref==3.12.1
-Django==6.0.7
+Django==6.0.8
 django-phonenumber-field==8.4.0
 phonenumbers==9.0.34
 pillow==12.3.0
